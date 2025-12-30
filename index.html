@@ -1,0 +1,132 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 🎀</title>
+    <style>
+        :root {
+            --pink-soft: #ffcad4;
+            --pink-deep: #f7aef8;
+            --cream: #fff1f3;
+            --text-color: #5e548e;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cream);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        .hidden { display: none; }
+
+        h1 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+        p { line-height: 1.6; font-size: 1.1rem; margin-bottom: 1.2rem; }
+
+        /* Buttons */
+        .btn-group { display: flex; justify-content: center; gap: 15px; }
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        .btn-yes { background-color: var(--pink-soft); color: white; }
+        .btn-no { background-color: #ddd; color: #777; }
+        .btn-back { background-color: var(--pink-deep); color: white; margin-top: 20px; }
+        button:hover { transform: scale(1.1); }
+
+        /* Aesthetic Stickers */
+        .sticker {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cat-img { width: 150px; border-radius: 15px; margin-bottom: 15px; }
+        
+        .message-text {
+            text-align: left;
+            white-space: pre-wrap;
+            animation: fadeIn 1.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="screen1" class="container">
+        <span class="sticker" style="top:-20px; left:-20px;">🌸</span>
+        <span class="sticker" style="bottom:-10px; right:-10px;">✨</span>
+        <h1>I made something for you wanna see it? 😸</h1>
+        <div class="btn-group">
+            <button class="btn-yes" onclick="showScreen('screen3')">Yes!</button>
+            <button class="btn-no" onclick="showScreen('screen2')">No</button>
+        </div>
+    </div>
+
+    <div id="screen2" class="container hidden">
+        <img src="https://media.tenor.com/07_v_H99S7AAAAAM/sad-cat.gif" alt="Sad Cat" class="cat-img">
+        <h1>Oh... okay... 😿</h1>
+        <button class="btn-back" onclick="showScreen('screen1')">Go Back</button>
+    </div>
+
+    <div id="screen3" class="container hidden">
+        <span class="sticker" style="top:5%; left:5%;">🎀</span>
+        <span class="sticker" style="top:15%; right:5%;">💖</span>
+        <span class="sticker" style="bottom:10%; left:10%;">🧸</span>
+        <span class="sticker" style="bottom:5%; right:15%;">☁️</span>
+        
+        <div class="message-text">
+            <h2 style="text-align: center;">Distance 🙂‍↔️</h2>
+            <p>Each time we talk our heart smiles, Distance won't make a difference as long as you're with me, I'm sure together we can walk miles... 🎀</p>
+            <p>Being in love with you makes me feel special, I just wanna spend my life with you, not wishing for any gifts nor a precious metal... ♥️</p>
+            <p>Even though we are far away from each other, Your love and care makes me feel, I'm yours Forever.... 🫠</p>
+            <p>Every night I sleep with a hope, a hope to wake up in your arms one day, I just wish to get married to you and be known by your name someday... 😽</p>
+            <p>The only thing which makes me blush is hearing your name, I want you to know that My love for you will always remain the same... 🥹</p>
+        </div>
+    </div>
+
+    <script>
+        function showScreen(screenId) {
+            // Hide all containers
+            document.querySelectorAll('.container').forEach(div => {
+                div.classList.add('hidden');
+            });
+            // Show the selected container
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
